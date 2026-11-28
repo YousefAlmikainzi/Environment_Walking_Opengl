@@ -8,9 +8,11 @@ uniform mat4 projection;
 uniform mat4 view;
 
 out vec3 o_normal;
+out vec3 worldPosition;
 
 void main()
 {
     o_normal = normalize(vertexNormal);
+    worldPosition = vec3(model * vec4(vertexPosition, 1.0));
     gl_Position = projection * view * model * vec4(vertexPosition, 1.0);
 }

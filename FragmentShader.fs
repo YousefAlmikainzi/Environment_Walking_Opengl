@@ -23,7 +23,7 @@ void main()
     //specular
     vec3 viewDir = normalize(cameraPosition - worldPosition);
     vec3 halfVec = normalize(viewDir + lightDir);
-    float NdotH = pow(max(dot(normals, halfVec), 0.0), 128.0);
+    float NdotH = pow(max(dot(normals, halfVec), 0.0), 1024.0);
     vec3 specular = NdotH * vec3(1,1,1);
 
     vec3 result = uColor * diffFactor + ambient + specular;

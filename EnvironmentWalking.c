@@ -66,13 +66,14 @@ int main()
     mat4 model = Matrix_Identity();
 
     vec3 cameraPosition = {0,0,3};
-    vec3 cameraTarget = {1,0,0};
+    vec3 cameraTarget = {0.0f, 0.0f, 0.0f};
     double xpos, ypos;
     double preXpos = RESOLUTION_X / 2.0;
     double preYpos = RESOLUTION_Y / 2.0;
     double changeXpos, changeYpos;
     int cursorLock = 0;
     float theta = PI / 3.0f;
+    float phi = 0.0f;
 
     while(!glfwWindowShouldClose(window))
     {
@@ -97,13 +98,14 @@ int main()
 
         if(cursorLock)
         {
+            phi += (float)changeXpos * 0.0025f;
+            theta -= (float)changeYpos * 0.0025f;
             printf("Position X: %f, Position Y: %f Change X: %f, Change Y: %f\n", xpos, ypos, changeXpos, changeYpos);
         }
 
-        float phi = (float)glfwGetTime() * (2.0f * PI / 6.0f);
-        cameraPosition.x = 3.0f * sinf(theta) * cosf(phi) + 1.0f;
-        cameraPosition.y = 3.0f *cosf(theta);
-        cameraPosition.z = 3.0f * sinf(phi) * sinf(theta);
+        cameraPosition.x = 3.0f * sinf(theta) * cosf(phi) + cameraTarget.x;
+        cameraPosition.y = 3.0f *cosf(theta) + cameraTarget.y;
+        cameraPosition.z = 3.0f * sinf(phi) * sinf(theta) + cameraTarget.z;
 
         glClearColor(0.3f, 0.1f, 0.9f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

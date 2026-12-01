@@ -100,6 +100,14 @@ int main()
         {
             phi += (float)changeXpos * 0.0025f;
             theta -= (float)changeYpos * 0.0025f;
+            if(theta < 0.1f)
+            {
+                theta = 0.1f;
+            }
+            if(theta > PI - 0.1f)
+            {
+                theta = PI - 0.1f;
+            }
             printf("Position X: %f, Position Y: %f Change X: %f, Change Y: %f\n", xpos, ypos, changeXpos, changeYpos);
         }
 

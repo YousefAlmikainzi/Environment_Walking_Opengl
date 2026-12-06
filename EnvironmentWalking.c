@@ -8,6 +8,7 @@
 //My #include
 #include "ShaderLoader.h"
 #include "SphereLoader.h"
+#include "PlaneLoader.h"
 #include "MyMath.h"
 
 #define RESOLUTION_Y 800

@@ -19,6 +19,10 @@ const int col = 1000;
 const int rowWidth = col + 1;
 int indexCount = col*(row - 1)*6;
 
+const int planeRow = 100;
+const int planeCol = 100;
+const int planeIndexCount = (planeRow - 1) * (planeCol - 1) * 6;
+
 void framebuffer(GLFWwindow* window, int width, int height);
 
 int main()
@@ -39,8 +43,11 @@ int main()
 
     float *sphere = Sphere(row, col);
     unsigned int *sphereIndices = Sphere_Indices(row, col);
+    float *plane = Plane(planeRow, planeCol, 10.0f);
+    unsigned int *planeIndices = Plane_Indices(planeRow, planeCol);
 
-    unsigned VBO, VAO, EBO;
+    unsigned VBO, VAO, EBO, planeVBO, planeVAO, planeEBO;;
+
     glGenVertexArrays(1, &VAO);
     glBindVertexArray(VAO);
     glGenBuffers(1, &VBO);
@@ -54,8 +61,24 @@ int main()
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(unsigned int) * indexCount, sphereIndices, GL_STATIC_DRAW);
 
+    //plane
+    glGenVertexArrays(1, &planeVAO);
+    glBindVertexArray(planeVAO);
+    glGenBuffers(1, &planeVBO);
+    glBindBuffer(GL_ARRAY_BUFFER, planeVBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * planeRow * planeCol * FLOATPERVERTEX, plane, GL_STATIC_DRAW);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, FLOATPERVERTEX * sizeof(float), (void*)0);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, FLOATPERVERTEX * sizeof(float), (void*)(3 * sizeof(float)));
+    glGenBuffers(1, &planeEBO);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, planeEBO);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(unsigned int) * planeIndexCount, planeIndices, GL_STATIC_DRAW);
+    glEnableVertexAttribArray(2);
+
     free(sphere);
     free(sphereIndices);
+    free(plane);
+    free(planeIndices);
 
     int colorLoc = glGetUniformLocation(shaderLink, "uColor");
     int cameraLoc = glGetUniformLocation(shaderLink, "cameraPosition");
@@ -135,6 +158,11 @@ int main()
 
         glDrawElements(GL_TRIANGLES, indexCount, GL_UNSIGNED_INT, 0);
 
+        glBindVertexArray(planeVAO);
+
+        glUniform3f(colorLoc, 0.2f, 0.7f, 0.2f);
+
+        glDrawElements(GL_TRIANGLES, planeIndexCount, GL_UNSIGNED_INT, 0);
         glfwSwapBuffers(window);
         glfwPollEvents();
     }

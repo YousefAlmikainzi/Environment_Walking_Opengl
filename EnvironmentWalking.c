@@ -158,6 +158,9 @@ int main()
 
         glDrawElements(GL_TRIANGLES, indexCount, GL_UNSIGNED_INT, 0);
 
+        model = Matrix_Translate(0.0f, -1.0f, 0.0f);
+        glUniformMatrix4fv(modelLoc, 1, GL_FALSE, model.m);
+
         glBindVertexArray(planeVAO);
 
         glUniform3f(colorLoc, 0.2f, 0.7f, 0.2f);

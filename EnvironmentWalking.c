@@ -152,6 +152,7 @@ int main()
         glUniformMatrix4fv(viewLoc, 1, GL_FALSE, view.m);
         glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, projection.m);
 
+        //Sphere Generation
         glBindVertexArray(VAO);
 
         glUniform3f(colorLoc, 0.0f, 1.0f, 1.0f);
@@ -161,6 +162,7 @@ int main()
         model = Matrix_Translate(0.0f, -1.0f, 0.0f);
         glUniformMatrix4fv(modelLoc, 1, GL_FALSE, model.m);
 
+        //Plane Generation
         glBindVertexArray(planeVAO);
 
         glUniform3f(colorLoc, 0.2f, 0.7f, 0.2f);

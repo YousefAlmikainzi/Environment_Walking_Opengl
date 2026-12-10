@@ -17,6 +17,7 @@ float remap(float x, float a, float b, float c, float d)
 void main()
 {
     vec3 normals = normalize(o_normal);
+    vec3 color = pow(uColor, vec3(2.2));
     //lightning and ambient
     vec3 lightDir = normalize(vec3(0.5,0.5,-0.5));
     //float ambientFactor = .25;
@@ -34,9 +35,10 @@ void main()
     vec3 groundColor = pow(vec3(0.65, 0.50, 0.38), vec3(2.2));
     float hemiMix = remap(normals.y, -1, 1, 0, 1);
     vec3 hemi = mix(groundColor, skyColor, hemiMix);
-    vec3 hemiWColor = hemi * uColor;
+    vec3 hemiWColor = hemi * color;
 
-    vec3 diffuseColor = uColor * diffFactor + specular;
-    vec3 result = pow(diffuseColor + hemiWColor, vec3(1.0 / 2.2));
+    float cutOff = .7;
+    vec3 diffuseColor = color * diffFactor;
+    vec3 result = pow((diffuseColor * cutOff) + (hemiWColor * (1 - cutOff)) + specular, vec3(1.0 / 2.2));
     finalColor = vec4(result, 1.0);
 }

@@ -1,4 +1,4 @@
-#version 330
+ #version 330
 
 uniform vec3 uColor;
 uniform vec3 cameraPosition;
@@ -37,8 +37,12 @@ void main()
     vec3 hemi = mix(groundColor, skyColor, hemiMix);
     vec3 hemiWColor = hemi * color;
 
+    //Fresnel
+    float fresnel = pow(1 - max(dot(normals, viewDir), 0), 5);
+    vec3 fresnelFinal = vec3(fresnel) * skyColor;
+
     float cutOff = .7;
     vec3 diffuseColor = color * diffFactor;
-    vec3 result = pow((diffuseColor * cutOff) + (hemiWColor * (1 - cutOff)) + specular, vec3(1.0 / 2.2));
+    vec3 result = pow((diffuseColor * cutOff) + (hemiWColor * (1 - cutOff)) + specular, vec3(1.0 / 2.2)) + fresnelFinal;
     finalColor = vec4(result, 1.0);
 }

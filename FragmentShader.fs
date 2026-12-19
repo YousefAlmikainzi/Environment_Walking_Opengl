@@ -38,11 +38,11 @@ void main()
     vec3 hemiWColor = hemi * color;
 
     //Fresnel
-    float fresnel = pow(1 - max(dot(normals, viewDir), 0), 5);
+    float fresnel = pow(1 - max(dot(normals, viewDir), 0), 4);
     vec3 fresnelFinal = vec3(fresnel) * skyColor;
 
     float cutOff = .7;
     vec3 diffuseColor = color * diffFactor;
-    vec3 result = pow((diffuseColor * cutOff) + (hemiWColor * (1 - cutOff)) + specular, vec3(1.0 / 2.2)) + fresnelFinal;
+    vec3 result = pow((diffuseColor * cutOff) + (hemiWColor * (1 - cutOff)) + specular + fresnelFinal, vec3(1.0 / 2.2));
     finalColor = vec4(result, 1.0);
 }

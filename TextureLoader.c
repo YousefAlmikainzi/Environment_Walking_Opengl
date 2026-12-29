@@ -6,12 +6,26 @@
 
 unsigned int LoadCubemap()
 {
-    unsigned int skyboxID; glGenTextures(1, &skyboxID);
+    unsigned int skyboxID;
+    glGenTextures(1, &skyboxID);
     glBindTexture(GL_TEXTURE_CUBE_MAP, skyboxID);
+
     char path[32];
+    int width, height, channels;
+
     for(int i = 0; i < 6; i++)
     {
         snprintf(path, sizeof(path), "Skybox/%d.png", i);
-        printf("%s", path);
+
+        unsigned char *face = stbi_load(path, &width, &height, &channels, 0);
+
+        if(face != NULL)
+        {
+            printf("%d, %d, %d\n", width, height, channels);
+        }
+
+        stbi_image_free(face);
     }
+
+    return skyboxID;
 }

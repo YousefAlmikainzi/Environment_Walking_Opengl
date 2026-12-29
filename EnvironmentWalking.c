@@ -100,6 +100,8 @@ int main()
     float theta = PI / 3.0f;
     float phi = 0.0f;
 
+    unsigned int skyboxID = LoadCubemap();
+
     while(!glfwWindowShouldClose(window))
     {
         glfwGetCursorPos(window, &xpos, &ypos);

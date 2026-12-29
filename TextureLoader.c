@@ -21,6 +21,7 @@ unsigned int LoadCubemap()
 
         if(face != NULL)
         {
+            glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, GL_SRGB8, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, face);
             printf("%d, %d, %d\n", width, height, channels);
         }
 
